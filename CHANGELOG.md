@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.0.0 (2026-12-07)
+
+### Breaking
+
+- **node:** Require Node.js >= 22. `engines.node` moves from `>=18.0.0` to `>=22`, and CI no longer tests Node 20 (the matrix is `22.x` and `24.x`). Node 18 and Node 20 are unsupported. (#11)
+- **deps:** `path-to-regexp` ^8.4.2 → ^9.0.0. v9 is ESM-only and requires Node >= 22. For an ambiguous match with two or more parameters in one segment, the last parameter is now greedy: `match("/:file.:ext")("/foo.json.html")` captures `file=foo`, `ext=json.html`, where v8 captured `file=foo.json`, `ext=html`. This package only rewrites each OpenAPI `{param}` to `:param`. It does not construct multi-parameter segments itself, and its tests and fixtures use one parameter per segment (`/v1/pets/{petId}`). A consumer spec path such as `/{file}.{ext}` follows the new matching. (#9)
+- **deps:** `@apidevtools/json-schema-ref-parser` ^15.3.5 → ^16.1.1. v16's breaking change is the Node requirement: versions before 22.19.0 are unsupported, which is stricter than this package's `engines.node` of `>=22`. (#8)
+
+### Internal
+
+- **tooling:** TypeScript ^5.8.3 (the lockfile resolved 5.9.3) → ^7.0.2. Dev dependency only. (#10)
+- **tooling:** vitest and `@vitest/coverage-v8` ^4.1.5 → ^5.1.2. (#7)
+- **ci:** `actions/checkout` and `actions/setup-node` v5 → v7 in the CI and publish workflows. (#5, #6)
+- **ci:** Weekly Dependabot updates for npm (vitest grouped) and GitHub Actions. (#4)
+
+| package | from | to |
+|---|---|---|
+| engines.node | >=18.0.0 | >=22 |
+| path-to-regexp | ^8.4.2 | ^9.0.0 |
+| @apidevtools/json-schema-ref-parser | ^15.3.5 | ^16.1.1 |
+| typescript | ^5.8.3 | ^7.0.2 |
+| vitest | ^4.1.5 | ^5.1.2 |
+| @vitest/coverage-v8 | ^4.1.5 | ^5.1.2 |
+| actions/checkout | v5 | v7 |
+| actions/setup-node | v5 | v7 |
+
 ## 0.3.0 (2026-05-08)
 
 ### Internal
