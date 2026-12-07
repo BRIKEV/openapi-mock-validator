@@ -41,7 +41,7 @@
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "@apidevtools/json-schema-ref-parser": "^16.1.1",
-    "path-to-regexp": "^8.4.2"
+    "path-to-regexp": "^9.0.0"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
